@@ -353,7 +353,7 @@ function processos(){
 }
 const capAberto=new Set();
 function nav(){
-  let h='<button class="nv" data-go="inicio">Início</button><button class="nv" data-go="etapa-1">Meu caminho até sênior</button><button class="nv" data-go="triagem">O que está acontecendo?</button><button class="nv" data-go="processos">Todos os processos</button>';
+  let h='<button class="nv" data-go="inicio">Início</button>';
   CAP.forEach(c=>{const ab=capAberto.has(c.id);h+='<div class="capg'+(ab?' aberto':'')+'"><button class="capt" data-cap="'+c.id+'"><span class="cb">'+c.num+'</span><span class="ctx">'+c.n+'</span><span class="cq">'+c.arts.length+'</span><span class="chev"></span></button><div class="capc">';let sub='';c.arts.forEach(a=>{if(a.sub&&a.sub!=sub){sub=a.sub;h+='<div class="subt">'+sub+'</div>'}h+='<button class="nv" data-go="a-'+a.id+'">'+a.t+'</button>'});h+='</div></div>'});
   $('#nav').innerHTML=h;
 }
